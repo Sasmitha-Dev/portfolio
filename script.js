@@ -26,7 +26,7 @@ function initCursorTrail() {
 
   const points = [];
   const maxPoints = 25;
-  const pointLifetime = 320;
+  const pointLifetime = 700;
   let gradientOffset = 0;
   let targetGradientOffset = 0;
   let hoverBlend = 0;
@@ -91,12 +91,18 @@ function initCursorTrail() {
       gradient.addColorStop(1, '#f43f5e');
 
       ctx.strokeStyle = gradient;
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 5;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.shadowColor = mixColors('#06b6d4', '#f43f5e', hoverBlend);
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 18;
       ctx.stroke();
+
+      const currentPoint = points[points.length - 1];
+      ctx.beginPath();
+      ctx.arc(currentPoint.x, currentPoint.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#06b6d4';
+      ctx.fill();
     }
 
     requestAnimationFrame(drawTrail);
