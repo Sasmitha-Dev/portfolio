@@ -3,9 +3,10 @@
    Main JavaScript File (script.js) - Multi-Image Swiper & Uncropped Lightbox
    ========================================================================== */
 
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY"; 
+const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
 
 document.addEventListener('DOMContentLoaded', () => {
+  initCursorTrail();
   initNavbar();
   initActiveNavLink();
   initScrollAnimations();
@@ -15,6 +16,96 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initFloatingCart();
 });
+
+function initCursorTrail() {
+  const canvas = document.getElementById('cursor-canvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const points = [];
+  const maxPoints = 25;
+  const pointLifetime = 320;
+  let gradientOffset = 0;
+  let targetGradientOffset = 0;
+  let hoverBlend = 0;
+  let targetHoverBlend = 0;
+
+  function mixColors(start, end, amount) {
+    const startRgb = start.match(/[a-f\d]{2}/gi).map(value => parseInt(value, 16));
+    const endRgb = end.match(/[a-f\d]{2}/gi).map(value => parseInt(value, 16));
+    const mixed = startRgb.map((value, index) => Math.round(value + (endRgb[index] - value) * amount));
+    return `rgb(${mixed.join(', ')})`;
+  }
+
+  function resizeCanvas() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * pixelRatio;
+    canvas.height = window.innerHeight * pixelRatio;
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  }
+
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+  window.addEventListener('mousemove', (event) => {
+    points.push({ x: event.clientX, y: event.clientY, time: performance.now() });
+
+    const interactiveTarget = event.target.closest('a, button, input, textarea, select, .glass-card');
+    targetGradientOffset = interactiveTarget ? 1 : 0;
+    targetHoverBlend = interactiveTarget ? 1 : 0;
+
+    if (points.length > maxPoints) {
+      points.shift();
+    }
+  }, { passive: true });
+
+  function drawTrail() {
+    const now = performance.now();
+    while (points.length > 0 && now - points[0].time > pointLifetime) {
+      points.shift();
+    }
+
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    gradientOffset += (targetGradientOffset - gradientOffset) * 0.08;
+    hoverBlend += (targetHoverBlend - hoverBlend) * 0.08;
+
+    if (points.length > 1) {
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+
+      for (let index = 1; index < points.length - 1; index += 1) {
+        const midpointX = (points[index].x + points[index + 1].x) / 2;
+        const midpointY = (points[index].y + points[index + 1].y) / 2;
+        ctx.quadraticCurveTo(points[index].x, points[index].y, midpointX, midpointY);
+      }
+
+      const gradient = ctx.createLinearGradient(
+        -window.innerWidth * gradientOffset,
+        0,
+        window.innerWidth * (1 - gradientOffset),
+        window.innerHeight
+      );
+      gradient.addColorStop(0, '#8b5cf6');
+      gradient.addColorStop(0.5, '#06b6d4');
+      gradient.addColorStop(1, '#f43f5e');
+
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = mixColors('#06b6d4', '#f43f5e', hoverBlend);
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(drawTrail);
+  }
+
+  resizeCanvas();
+  drawTrail();
+}
+
 
 /* --------------------------------------------------------------------------
    1. NAVBAR & MOBILE DRAWER
@@ -250,7 +341,7 @@ function initModals() {
 }
 
 // Open Uncropped Best-Quality Lightbox Modal
-window.openLightboxModal = function(title, category, desc, images, initialIdx = 0) {
+window.openLightboxModal = function (title, category, desc, images, initialIdx = 0) {
   const lightboxModal = document.getElementById('lightboxModal');
   if (!lightboxModal) return;
 
@@ -305,20 +396,20 @@ function renderLightboxMedia() {
   }
 }
 
-window.prevLightboxSlide = function(e) {
+window.prevLightboxSlide = function (e) {
   if (e) e.stopPropagation();
   lightboxCurrentIdx = (lightboxCurrentIdx - 1 + lightboxImages.length) % lightboxImages.length;
   renderLightboxMedia();
 };
 
-window.nextLightboxSlide = function(e) {
+window.nextLightboxSlide = function (e) {
   if (e) e.stopPropagation();
   lightboxCurrentIdx = (lightboxCurrentIdx + 1) % lightboxImages.length;
   renderLightboxMedia();
 };
 
 // Open Quick Order Modal
-window.openOrderModal = function(serviceTitle, categoryName) {
+window.openOrderModal = function (serviceTitle, categoryName) {
   const orderModal = document.getElementById('orderModal');
   if (!orderModal) return;
 
@@ -445,9 +536,9 @@ function showToast(message, type = 'success', actionUrl = null) {
 
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
-  
+
   const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
-  
+
   let actionHtml = '';
   if (actionUrl) {
     actionHtml = `<a href="${actionUrl}" target="_blank" class="btn btn-cart" style="margin-left: 0.5rem; padding: 0.35rem 0.75rem; font-size: 0.8rem;"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>`;
