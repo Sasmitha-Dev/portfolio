@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasmitha Kalpa | Graphic Designer, Video Editor & UI/UX Designer</title>
+<meta name="description" content="Portfolio of Sasmitha Kalpa, freelance Graphic Designer, Video Editor & UI/UX Designer based in Sri Lanka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>(function(d){try{d.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){d.dataset.theme="dark"}try{var s=sessionStorage;if(s.getItem("sk-arrive"))d.classList.add("arriving");if(s.getItem("sk-seen"))d.classList.add("seen")}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="loader"><div><b id="pct">0</b><div class="barwrap"><i id="bar"></i></div></div></div>
+<div class="transit"><div class="t1"></div><div class="t2"><span id="t-name"></span></div></div>
+
+<div class="bg"><canvas id="net"></canvas><div class="grid"></div></div>
+<div class="cursor-ring"><span>View</span></div><div class="cursor-dot"></div>
+
+<header class="nav">
+  <a href="home.html" class="logo">Sasmitha<span>Kalpa</span></a>
+  <nav id="menu">
+    <a href="home.html" data-link class="active" aria-current="page">Home</a>
+    <a href="about.html" data-link>About</a>
+    <a href="services.html" data-link>Services</a>
+    <a href="projects.html" data-link>Projects</a>
+    <a href="contact.html" data-link>Contact</a>
+  </nav>
+  <a href="contact.html" class="btn small magnetic">Hire Me</a>
+  <button class="theme" id="theme" aria-label="Switch between dark and light theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><i></i><i></i></button>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="pill"><b></b> Available for freelance &amp; custom projects</p>
+      <h1>Crafting digital<br>experiences <span class="grad">&amp; visuals</span></h1>
+      <p class="lead">Hi, I'm <strong>Sasmitha Kalpa</strong>. I combine creative multimedia artistry with engineering precision for <span id="typed" class="grad"></span><span class="caret">|</span></p>
+      <div class="row">
+        <a href="projects.html" class="btn magnetic">Explore Work</a>
+        <a href="services.html" class="btn ghost magnetic">View Services</a>
+      </div>
+      <p class="meta">BSc (Hons) Software Engineering with Multimedia, Limkokwing University, Malaysia · Based in Sri Lanka 🇱🇰</p>
+    </div>
+    <div class="hero-art">
+      <div class="orbit" data-depth="10"><i style="--a:0"><b>Ps</b></i><i style="--a:60"><b>Ai</b></i><i style="--a:120"><b>Pr</b></i><i style="--a:180"><b>Ae</b></i><i style="--a:240"><b>Fg</b></i><i style="--a:300"><b>JS</b></i></div>
+      <div class="avatar" data-depth="-14"><img src="img/avatar.png" alt="Sasmitha Kalpa" onerror="this.remove()"><span>SK</span></div>
+      <div class="chip c1" data-depth="34">Graphic &amp; Video</div>
+      <div class="chip c2" data-depth="-44">UI/UX Design</div>
+      <svg class="badge" data-depth="22" viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cp" textLength="236">Open for projects · Open for projects ·</textPath></text></svg>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b data-count="50" data-suffix="+">0</b><span>Projects completed</span></div>
+    <div><b data-count="100" data-suffix="%">0</b><span>Client satisfaction</span></div>
+    <div><b data-count="3">0</b><span>Specialised domains</span></div>
+    <div><b data-count="24" data-suffix="h">0</b><span>Inquiry response</span></div>
+  </div>
+  <div class="marquee"><div><span>Graphic Design</span><span>✦</span><span>Video Editing</span><span>✦</span><span>UI/UX Design</span><span>✦</span></div></div>
+  <div class="marquee rev"><div><span>Photoshop</span><span>✦</span><span>Illustrator</span><span>✦</span><span>Premiere Pro</span><span>✦</span><span>After Effects</span><span>✦</span><span>Figma</span><span>✦</span></div></div>
+
+  <h3 class="sub rv">Recent work</h3>
+  <div class="cards three rv" id="teaser"></div>
+  <p class="rv more"><a href="projects.html" class="link">View all projects</a></p>
+
+  <h3 class="sub rv">How I work</h3>
+  <ol class="steps rv">
+    <li><b>Brief</b><span>We talk goals, audience and deadline.</span></li>
+    <li><b>Concept</b><span>I send sketches, moodboards or a storyboard.</span></li>
+    <li><b>Create</b><span>Full production, with a revision round included.</span></li>
+    <li><b>Deliver</b><span>Final files in every format you need.</span></li>
+  </ol>
+
+  <div class="cta rv"><h2>Have a project in mind?</h2><a href="contact.html" class="btn magnetic">Let's talk</a></div>
+</section>
+</main>
+
+<footer>© 2026 Sasmitha Kalpa. All rights reserved.</footer>
+
+<div class="modal" id="modal"><div class="box"><button class="x" id="close" aria-label="Close">×</button><div class="shot" id="m-shot"></div><h3 id="m-title"></h3><p id="m-desc"></p><a href="contact.html" class="btn small" id="m-order">Order similar project</a></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
